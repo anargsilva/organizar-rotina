@@ -1,40 +1,17 @@
-ORGANIZAR ROTINA - FRONTEND COM LOGIN, MENU DE CONTA E NOTIFICACAO DE CONCLUSAO
+AJUSTE DE AUTENTICACAO — ORGANIZAR ROTINA
 
-Arquivos:
-- index.html
-- style.css
-- script.js
+Arquivos deste pacote:
+- script.js: valida a sessão no endpoint /auth/me antes de carregar tarefas. Não confia mais no nome/e-mail salvo no sessionStorage.
+- index.html: adiciona versão aos arquivos CSS/JS para evitar cache antigo do navegador.
+- style.css: mantido sem alterações.
 
-INSTALACAO:
-1. Faça uma cópia de segurança dos arquivos atuais.
-2. No projeto Spring Boot, abra: src/main/resources/static
-3. Copie index.html, style.css e script.js para essa pasta, substituindo os anteriores.
-4. Reinicie o Spring Boot no IntelliJ.
-5. Abra http://localhost:8080/ no navegador.
+INSTALACAO
+Substitua estes três arquivos em:
+src/main/resources/static/
 
-NOVIDADES:
-- Barra superior na ordem: idioma, tema, nova tarefa e conta.
-- Conta representada somente por uma bolinha com a primeira letra do nome; clique nela para abrir o menu com nome e e-mail.
-- Ícone de olho nos campos de senha para mostrar ou ocultar o texto digitado.
-- Linhas decorativas mais suaves, em tom prateado.
-- Senha não é exibida: o backend armazena somente o hash, e não existe uma forma segura de recuperar a senha original.
-- Opção de sair da conta dentro do menu.
-- Ao concluir a última tarefa pendente de um dia, a interface mostra uma mensagem de comemoração. Se as notificações do navegador estiverem autorizadas, também exibe uma notificação do sistema.
-- Lembretes de tarefas continuam funcionando e o botão agora alterna entre ativar e desativar sem recarregar a página. A permissão concedida ao navegador continua nas configurações do navegador; o botão controla os avisos do aplicativo.
+O arquivo style.css foi incluído sem alterações para manter o pacote completo.
 
-IMPORTANTE SOBRE NOTIFICACOES:
-Clique em “Ativar lembretes” e permita as notificações no navegador para receber avisos do sistema operacional. Clique novamente para desativar os lembretes do aplicativo; clique mais uma vez para reativar. A mensagem dentro da página aparece mesmo sem essa permissão. Mantenha a página aberta para os lembretes programados.
-
-TESTE:
-1. Entre na conta.
-2. Clique na bolinha com a inicial do seu nome para conferir nome e e-mail.
-3. Na tela de login e de cadastro, clique no ícone de olho para mostrar ou ocultar a senha.
-4. Clique em “Ativar lembretes” e depois novamente para conferir que o botão desativa sem recarregar.
-3. Crie duas tarefas no mesmo dia.
-4. Conclua uma tarefa: não deve aparecer o aviso de dia concluído ainda.
-5. Conclua a última tarefa pendente desse dia: deve aparecer a mensagem de conclusão; com permissão autorizada, também aparece a notificação do navegador.
-
-
-AJUSTE DA DESCRICAO OPCIONAL:
-- A descrição da tarefa não é obrigatória na interface. Se ficar vazia, o frontend envia null para a API em vez de enviar uma string vazia.
-- Se o backend ainda rejeitar a tarefa sem descrição, será necessário remover @NotBlank/@NotNull do campo descricao no DTO TarefaRequest (e garantir que a coluna descricao aceite NULL, se houver uma restrição NOT NULL). O frontend sozinho não consegue alterar validações do Java.
+ATENCAO: antes de publicar o frontend, faça também as duas alterações Java descritas na conversa:
+1) adicionar GET /auth/me em AuthController.java;
+2) exigir autenticação em /auth/me no SecurityConfig.java.
+Sem esses dois ajustes, a nova validação do JavaScript não funcionará.

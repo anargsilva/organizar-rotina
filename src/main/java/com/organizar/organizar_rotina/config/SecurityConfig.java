@@ -53,7 +53,11 @@ public class SecurityConfig {
                                 "/auth/csrf",
                                 "/auth/login"
                         ).permitAll()
-                        .requestMatchers("/tarefas/**", "/auth/logout").authenticated()
+                        .requestMatchers(
+                                        "/tarefas/**",
+                                        "/auth/logout",
+                                        "/auth/me"
+                                ).authenticated()
                         .anyRequest().permitAll()
                 )
                 .formLogin(AbstractHttpConfigurer::disable)

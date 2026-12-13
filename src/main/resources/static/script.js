@@ -101,16 +101,39 @@ function aplicarIdioma(){
 function toast(titulo,mensagem){$("toastTitle").textContent=titulo;$("toastMessage").textContent=mensagem;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$ ("toast").classList.remove("show"),5500)}
 async function carregar(){
  try{
+  // Primeiro confirma a identidade diretamente na sessão do servidor.
+  const respostaUsuario=await requisicao(`${AUTH}/me`);
+  if(respostaUsuario.status===401 || respostaUsuario.status===403){
+   mostrarAcesso();
+   alternarFormularioAuth(false);
+   return false;
+  }
+  if(!respostaUsuario.ok)throw Error(`Falha ao validar sessão: HTTP ${respostaUsuario.status}`);
+  const usuario=await respostaUsuario.json();
+  if(!usuario || !usuario.email){
+   mostrarAcesso();
+   alternarFormularioAuth(false);
+   return false;
+  }
+  mostrarAplicacao(usuario);
+
+  // Só busca tarefas depois de confirmar qual usuário está autenticado.
   const r=await requisicao(API);
-  if(r.status===401 || r.status===403){mostrarAcesso();return false;}
+  if(r.status===401 || r.status===403){
+   mostrarAcesso();
+   alternarFormularioAuth(false);
+   return false;
+  }
   if(!r.ok)throw Error(`HTTP ${r.status}`);
   const dados=await r.json();
   tarefas=Array.isArray(dados)?dados:[];
-  if(!document.body.classList.contains("autenticado")) mostrarAplicacao(usuarioAtual);
   $("mensagem").textContent="";
   render();verificarLembretes();return true;
  }catch(e){
-  console.error("Erro ao carregar tarefas:",e);
+  console.error("Erro ao validar sessão ou carregar tarefas:",e);
+  // Falha fechada: nunca manter tarefas/perfil antigos se a sessão não puder ser validada.
+  mostrarAcesso();
+  alternarFormularioAuth(false);
   $("mensagem").textContent=tr("loadError");
   $("authFeedback").textContent=tr("loadError");
   return false;
@@ -269,5 +292,7 @@ document.addEventListener("click",e=>{if(!$("profileWrap").contains(e.target))fe
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharMenuPerfil()});
 $("btnTema").addEventListener("click",()=>{tema=tema==="dark"?"light":"dark";aplicarTema()});$("btnIdioma").addEventListener("click",()=>{idioma=idioma==="pt"?"en":"pt";aplicarIdioma();atualizarBotaoNotificacoes()});$("btnNotificacoes").addEventListener("click",ativarNotificacoes);$("btnNovaTarefa").addEventListener("click",()=>abrir());$("btnFechar").addEventListener("click",fechar);$("btnCancelar").addEventListener("click",fechar);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))fechar()});$("form").addEventListener("submit",salvar);$("mesAnterior").addEventListener("click",()=>{mes.setMonth(mes.getMonth()-1);calendario()});$("mesProximo").addEventListener("click",()=>{mes.setMonth(mes.getMonth()+1);calendario()});$("btnHoje").addEventListener("click",()=>selecionar(localISO()));$("dataFiltro")?.addEventListener("change",e=>selecionar(e.target.value));document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filtro=b.dataset.filter;dia()}));$("dataTarefa").addEventListener("change",()=>$("erroData").textContent="");$("titulo").addEventListener("input",()=>$("erroTitulo").textContent="");
 if("Notification"in window)atualizarBotaoNotificacoes();
-try{const salvo=sessionStorage.getItem("or-usuario-atual");if(salvo)usuarioAtual=JSON.parse(salvo);}catch{sessionStorage.removeItem("or-usuario-atual");}
-aplicarIdioma();alternarFormularioAuth(false);carregar();setInterval(verificarLembretes,15000);setInterval(()=>{if(document.body.classList.contains("autenticado"))carregar()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.body.classList.contains("autenticado")){carregar();verificarLembretes()}});
+// Não restaura nome/e-mail do sessionStorage como prova de login.
+// A sessão só é aceita depois da confirmação do endpoint /auth/me.
+sessionStorage.removeItem("or-usuario-atual");
+aplicarIdioma();alternarFormularioAuth(false);mostrarAcesso();carregar();setInterval(verificarLembretes,15000);setInterval(()=>{if(document.body.classList.contains("autenticado"))carregar()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.body.classList.contains("autenticado")){carregar();verificarLembretes()}});
