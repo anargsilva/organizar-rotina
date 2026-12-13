@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1c">
+  <title>Organizar Rotina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sem-sessao">
+  <section class="auth-gate" id="authGate" aria-label="Acesso à sua conta" data-i18n-aria="accountEyebrow">
+    <div class="auth-card panel">
+      <a class="brand auth-brand" href="#inicio" aria-label="Organizar Rotina">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 27 C12 8 20 34 33 12"/><path d="M8 16 C16 29 23 7 32 24"/></svg></span>
+        <span><small class="eyebrow" data-i18n="brandEyebrow">MINHA ROTINA</small><strong>Organizar Rotina</strong></span>
+      </a>
+      <div class="section-kicker" data-i18n="accountEyebrow">SEU ESPAÇO PESSOAL</div>
+      <h1 id="authTitle" data-i18n="loginTitle">Entre na sua conta</h1>
+      <p class="auth-intro" id="authIntro" data-i18n="loginIntro">Acesse suas tarefas e continue no seu ritmo.</p>
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail" data-i18n="emailLabel">E-mail</label>
+        <input id="loginEmail" type="email" autocomplete="username" maxlength="150" required placeholder="voce@exemplo.com">
+        <label for="loginSenha" data-i18n="passwordLabel">Senha</label>
+        <div class="password-wrap"><input id="loginSenha" type="password" autocomplete="current-password" required minlength="8" maxlength="10"><button class="password-toggle" type="button" data-password-target="loginSenha" aria-label="Mostrar senha" title="Mostrar senha" data-i18n-aria="showPassword" data-i18n-title="showPassword"><svg class="password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="primary-btn auth-submit" type="submit" data-i18n="loginButton">Entrar</button>
+        <p class="auth-switch"><span data-i18n="noAccount">Ainda não tem uma conta?</span> <button type="button" class="text-btn" id="mostrarCadastro" data-i18n="createAccount">Criar conta</button></p>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label for="registerNome" data-i18n="nameLabel">Nome</label>
+        <input id="registerNome" autocomplete="name" maxlength="100" required>
+        <label for="registerEmail" data-i18n="emailLabel">E-mail</label>
+        <input id="registerEmail" type="email" autocomplete="email" maxlength="150" required placeholder="voce@exemplo.com">
+        <label for="registerSenha" data-i18n="passwordLabel">Senha</label>
+        <div class="password-wrap"><input id="registerSenha" type="password" autocomplete="new-password" minlength="8" maxlength="10" required><button class="password-toggle" type="button" data-password-target="registerSenha" aria-label="Mostrar senha" title="Mostrar senha" data-i18n-aria="showPassword" data-i18n-title="showPassword"><svg class="password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <small class="field-hint" data-i18n="passwordHint">Use de 8 a 10 caracteres.</small>
+        <button class="primary-btn auth-submit" type="submit" data-i18n="registerButton">Criar minha conta</button>
+        <p class="auth-switch"><span data-i18n="hasAccount">Já tem uma conta?</span> <button type="button" class="text-btn" id="mostrarLogin" data-i18n="loginLink">Fazer login</button></p>
+      </form>
+      <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
+    </div>
+    <div class="auth-lines" aria-hidden="true"><svg viewBox="0 0 360 220"><path d="M8 150 C82 92 126 92 188 118 S286 150 350 82"/><path d="M12 174 C88 122 132 122 196 144 S292 170 352 112"/><path d="M24 198 C100 150 148 154 210 172 S300 190 350 146"/></svg></div>
+  </section>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Organizar Rotina">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 27 C12 8 20 34 33 12"/><path d="M8 16 C16 29 23 7 32 24"/></svg></span>
+      <span><small class="eyebrow" data-i18n="brandEyebrow">MINHA ROTINA</small><strong>Organizar Rotina</strong></span>
+    </a>
+    <div class="top-actions">
+      <button class="utility-btn" id="btnIdioma" type="button" aria-label="Change language">EN</button>
+      <button class="utility-btn theme-toggle" id="btnTema" type="button" aria-label="Alternar tema"><span id="iconeTema">☀</span><span id="textoTema" data-i18n="lightMode">Tema claro</span></button>
+      <button class="primary-btn" id="btnNovaTarefa" type="button"><span>＋</span><span data-i18n="newTask">Nova tarefa</span></button>
+      <div class="profile-wrap" id="profileWrap">
+        <button class="profile-trigger" id="btnPerfil" type="button" aria-label="Abrir dados da conta" data-i18n-aria="openAccount" aria-expanded="false" aria-controls="menuPerfil">
+          <span class="profile-avatar" id="profileAvatar">U</span>
+        </button>
+        <div class="profile-menu hidden" id="menuPerfil" role="menu">
+          <div class="profile-menu-heading" data-i18n="accountDetails">Sua conta</div>
+          <div class="profile-menu-name" id="profileMenuName"></div>
+          <div class="profile-menu-field"><span data-i18n="emailLabel">E-mail</span><strong id="profileMenuEmail"></strong></div>
+          <div class="profile-menu-field"><span data-i18n="passwordLabel">Senha</span><strong data-i18n="passwordProtected">Protegida por segurança</strong></div>
+          <p class="profile-security-note" data-i18n="passwordSecurityNote">Sua senha não fica visível. Ela é armazenada de forma protegida.</p>
+          <button class="profile-logout" id="btnSair" type="button" data-i18n="logout">Sair da conta</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="heroEyebrow">SUA ROTINA, NO SEU RITMO</span>
+        <h1 data-i18n="heroTitle">Organize seus dias.<br><em>Conquiste seus planos.</em></h1>
+        <p data-i18n="heroText">Pequenos passos. Grandes possibilidades.</p>
+      </div>
+      <div class="hero-lines" aria-hidden="true"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"><path class="organic-line line-one" d="M8 150 C82 92 126 92 188 118 S286 150 350 82"/><path class="organic-line line-two" d="M12 174 C88 122 132 122 196 144 S292 170 352 112"/><path class="organic-line line-three" d="M24 198 C100 150 148 154 210 172 S300 190 350 146"/></svg></div>
+    </section>
+
+    <section class="reminder-strip" aria-label="Lembretes" data-i18n-aria="reminderArea">
+      <div class="reminder-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 25V9M16 17C8 17 7 10 8 7c5 0 9 3 8 10ZM16 21c8 0 10-6 9-10-5 0-10 3-9 10Z"/></svg></div>
+      <div class="reminder-copy"><strong data-i18n="reminderTitle">Lembretes da sua rotina</strong><span data-i18n="reminderText">Receba um aviso 10 minutos antes do horário planejado. Mantenha esta página aberta.</span></div>
+      <button class="outline-btn" id="btnNotificacoes" type="button" data-i18n="enableReminders">Ativar lembretes</button>
+    </section>
+
+    <section class="planner">
+      <aside class="calendar panel">
+        <div class="section-kicker" data-i18n="calendarEyebrow">PLANEJAMENTO</div>
+        <div class="cal-head">
+          <button class="icon-btn" id="mesAnterior" type="button" aria-label="Mês anterior" data-i18n-aria="previousMonth">‹</button>
+          <div class="month-label"><strong id="mesLabel"></strong><small id="anoLabel"></small></div>
+          <button class="icon-btn" id="mesProximo" type="button" aria-label="Próximo mês" data-i18n-aria="nextMonth">›</button>
+        </div>
+        <div class="week" id="weekDays"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+        <div class="days" id="days"></div>
+        <button class="today-btn" id="btnHoje" type="button" data-i18n="today">Voltar para hoje</button>
+        <div class="calendar-legend"><span><i></i><span data-i18n="hasTasks">Dia com tarefas</span></span></div>
+      </aside>
+
+      <section class="day-panel panel">
+        <div class="day-head">
+          <div><div class="section-kicker" data-i18n="selectedRoutine">ROTINA SELECIONADA</div><h2 id="diaTitulo"></h2><p id="diaSubtitulo"></p></div>
+          <span class="count-pill" id="count">0 tarefas</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span data-i18n="total">Total</span><strong id="total">0</strong></div>
+          <div class="stat"><span data-i18n="pending">Pendentes</span><strong id="pendentes">0</strong></div>
+          <div class="stat completed"><span data-i18n="completed">Concluídas</span><strong id="concluidas">0</strong></div>
+        </div>
+        <div class="filters" role="group" aria-label="Filtros" data-i18n-aria="filters"><button class="filter active" data-filter="todas" type="button" data-i18n="all">Todas</button><button class="filter" data-filter="pendentes" type="button" data-i18n="pending">Pendentes</button><button class="filter" data-filter="concluidas" type="button" data-i18n="completed">Concluídas</button></div>
+        <div class="task-list" id="lista"></div>
+      </section>
+    </section>
+
+    <section class="overview panel">
+      <div class="overview-head"><div><div class="section-kicker" data-i18n="overviewEyebrow">CONTINUE NO SEU RITMO</div><h2 data-i18n="nextDays">Próximos dias</h2></div><span data-i18n="overviewHint">Selecione um dia para ver sua rotina</span></div>
+      <div class="next" id="proximos"></div>
+    </section>
+    <p id="mensagem" class="message" role="status"></p>
+  </main>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+    <div class="modal-box">
+      <button class="close" id="btnFechar" type="button" aria-label="Fechar" data-i18n-aria="close">×</button>
+      <div class="section-kicker" data-i18n="taskDetails">DETALHES DA TAREFA</div>
+      <h2 id="tituloModal">Nova tarefa</h2>
+      <form id="form">
+        <input type="hidden" id="tarefaId">
+        <label for="titulo" data-i18n="taskTitle">Título <span class="required-mark">*</span></label>
+        <input id="titulo" required maxlength="120" placeholder="Ex.: Estudar Java" data-i18n-placeholder="titlePlaceholder" aria-describedby="erroTitulo">
+        <small class="field-error" id="erroTitulo" aria-live="polite"></small>
+        <label class="form-label-space" for="descricao" data-i18n="description">Descrição</label>
+        <textarea id="descricao" rows="3" placeholder="O que você precisa fazer?" data-i18n-placeholder="descriptionPlaceholder"></textarea>
+        <div class="form-grid">
+          <div><label for="categoria" data-i18n="category">Categoria</label><select id="categoria"><option value="" data-i18n="general">Geral</option><option value="ESTUDOS" data-i18n="study">Estudos</option><option value="TRABALHO" data-i18n="work">Trabalho</option><option value="PESSOAL" data-i18n="personal">Pessoal</option><option value="CASA" data-i18n="home">Casa</option></select></div>
+          <div><label for="dataTarefa" data-i18n="taskDay">Dia da rotina <span class="required-mark">*</span></label><input id="dataTarefa" type="date" required aria-describedby="erroData"><small class="field-error" id="erroData" aria-live="polite"></small></div>
+          <div><label for="horarioTarefa" data-i18n="plannedTime">Horário planejado</label><input id="horarioTarefa" type="time" step="60"><small class="field-hint" data-i18n="timeHint">Você receberá um lembrete 10 minutos antes.</small></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary" id="btnCancelar" data-i18n="cancel">Cancelar</button><button type="submit" class="primary-btn" data-i18n="saveTask">Salvar tarefa</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><strong id="toastTitle"></strong><span id="toastMessage"></span></div>
+  <script src="script.js"></script>
+</body>
+</html>
