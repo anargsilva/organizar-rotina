@@ -47,6 +47,7 @@ public class AuthController {
         return Map.of("token", csrfToken.getToken());
     }
 
+
     @PostMapping("/login")
     public UsuarioResponse login(
             @Valid @RequestBody UsuarioLoginRequest dados,
@@ -95,6 +96,19 @@ public class AuthController {
                 usuario.getEmail()
         );
     }
+    @GetMapping("/me")
+    public UsuarioResponse usuarioAtual(Authentication autenticacao) {
+
+        Usuario usuario = usuarioRepository.findByEmail(
+                autenticacao.getName()
+        ).orElseThrow();
+
+        return new UsuarioResponse(
+                usuario.getId(),
+                usuario.getNome(),
+                usuario.getEmail()
+        );
+    }
 
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(
@@ -110,18 +124,6 @@ public class AuthController {
 
         return ResponseEntity.noContent().build();
     }
-    @GetMapping("/me")
-    public UsuarioResponse usuarioAtual(Authentication autenticacao) {
 
-        Usuario usuario = usuarioRepository.findByEmail(
-                autenticacao.getName()
-        ).orElseThrow();
-
-        return new UsuarioResponse(
-                usuario.getId(),
-                usuario.getNome(),
-                usuario.getEmail()
-        );
-    }
 }
 
